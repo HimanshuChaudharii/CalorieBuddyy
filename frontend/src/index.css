@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F5F8FF;
+    color: #0F172A;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  }
+
+  .dark body {
+    background-color: #0D0E12;
+    color: #FFFFFF;
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+  100% {
+    top: 8%;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) scale(1.25);
+    opacity: 0.55;
+  }
+}
+
+.animate-float-particle {
+  animation: floatParticle 10s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scanLine 2.2s ease-in-out infinite;
+}
+
+.animate-page-in {
+  animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Matte Charcoal Dark Glass Cards + Electric Royal Blue Accent */
+.glass-card {
+  @apply rounded-[20px] border border-white/60 bg-white/80 shadow-[0_8px_32px_rgba(22,119,248,0.06),0_2px_8px_rgba(15,23,42,0.03)] backdrop-blur-xl transition-all duration-300 ease-out dark:border-white/[0.06] dark:bg-[#1B1C22]/90 dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.75)];
+}
+
+.card-interactive {
+  @apply glass-card hover:-translate-y-1 hover:border-blue-200/80 hover:shadow-[0_16px_38px_rgba(22,119,248,0.13)] active:scale-[0.985] dark:hover:border-[#3B66F5]/45 dark:hover:shadow-[0_24px_54px_-12px_rgba(59,102,245,0.22)];
+}
+
+/* Primary #1677F8 / #3B66F5 Electric Royal Blue Button */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#3B66F5] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_22px_-4px_rgba(59,102,245,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2F58E0] hover:shadow-[0_12px_26px_-4px_rgba(59,102,245,0.6)] active:translate-y-0 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#3B66F5] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 dark:focus:ring-offset-[#0D0E12];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/70 bg-white/85 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:text-[#3B66F5] active:translate-y-0 active:scale-95 dark:border-white/[0.07] dark:bg-[#22242C] dark:text-slate-100 dark:hover:border-[#3B66F5]/50 dark:hover:bg-[#2A2C36] dark:hover:text-[#60A5FA];
+}
+
+.input-field {
+  @apply w-full rounded-2xl border border-slate-200 bg-[#F5F8FF]/70 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-[#1677F8] focus:bg-white focus:ring-4 focus:ring-[#1677F8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-800;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 119, 248, 0.5);
+}
