@@ -81,6 +81,17 @@ app.include_router(export.router)
 app.include_router(notifications.router)
 
 
+@app.get("/")
+def root():
+    return {
+        "status": "ok",
+        "service": settings.PROJECT_NAME,
+        "message": "CalorieBuddy REST API is live.",
+        "health": "/api/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/api/health")
 def health_check():
     return {
