@@ -106,7 +106,13 @@ class DatabaseManager:
             return
 
         try:
-            self.client = MongoClient(settings.MONGO_URI, serverSelectionTimeoutMS=4000)
+            self.client = MongoClient(
+                settings.MONGO_URI,
+                serverSelectionTimeoutMS=15000,
+                connectTimeoutMS=15000,
+                retryWrites=True,
+                retryReads=True,
+            )
             self.client.admin.command("ping")
             self.db = self.client[settings.MONGO_DB_NAME]
             self.is_mock = False
