@@ -1,6 +1,6 @@
 # CalorieBuddy — Full-Stack AI Nutrition & Wellness Tracker
 
-**NutriScan AI** is a modern, full-stack, AI-powered nutrition tracking web application built with **React (Vite) + Tailwind CSS + Recharts** on the frontend and **Python FastAPI + MongoDB + Google Gemini Vision API** on the backend.
+**CalorieBuddy** is a modern, full-stack, AI-powered nutrition tracking web application built with **React (Vite) + Tailwind CSS + Recharts** on the frontend and **Python FastAPI + MongoDB + Google Gemini Vision API** on the backend.
 
 It helps users analyze meal photos for nutritional estimates, log daily meals, monitor calories and macronutrients, track healthy habits and blood glucose readings for awareness, and chat with **NutriBot**, an AI nutrition assistant.
 
