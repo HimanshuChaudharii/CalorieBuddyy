@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Sparkles, ShieldCheck, Camera, Activity } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/Toast';
+import FitnessBackground3D from '../components/FitnessBackground3D';
 import api from '../api/client';
 
 export default function AuthPage() {
@@ -98,28 +99,29 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7f6] bg-[radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.12),_transparent_50%),radial-gradient(ellipse_at_bottom_right,_rgba(132,204,22,0.10),_transparent_50%)] px-4 py-8 dark:bg-[#0D0E12] dark:bg-[radial-gradient(ellipse_at_top,_#191C24_0%,_#0D0E12_70%)] sm:px-6 lg:px-8">
-      <div className="animate-page-in mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12">
+    <div className="relative min-h-screen overflow-hidden bg-[#F5F8FF] px-4 py-8 text-slate-900 dark:bg-[#121315] dark:text-white sm:px-6 lg:px-8">
+      <FitnessBackground3D />
+      <div className="animate-page-in relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12">
         {/* Hero Panel */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200/80 bg-white/90 px-4 py-1.5 shadow-xs backdrop-blur-sm dark:border-emerald-900 dark:bg-slate-900">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-lime-500 text-white">
+          <Link to="/" className="inline-flex items-center gap-2.5 rounded-full border border-[#FF6B2C]/30 bg-[#FF6B2C]/10 px-4 py-1.5 shadow-xs backdrop-blur-sm">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#FF6B2C] to-[#FF8A50] text-white">
               <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
               </svg>
             </span>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#FF6B2C]">
               AI-Powered Nutrition Tracker
             </span>
-          </div>
+          </Link>
 
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
             Eat Smarter with{' '}
-            <span className="bg-gradient-to-r from-emerald-600 to-lime-600 bg-clip-text text-transparent">
+            <span className="text-[#FF6B2C]">
               CalorieBuddy
             </span>
           </h1>
-          <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-base leading-relaxed text-slate-600 dark:text-[#8E929B]">
             Snap a photo of any meal for instant AI nutrition estimates, track macros across your daily diary, monitor healthy habits, and get personalized Indian &amp; global meal guidance.
           </p>
 
@@ -134,12 +136,12 @@ export default function AuthPage() {
                 key={title}
                 className="card-interactive flex items-start gap-3.5 p-3.5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-lime-50 text-emerald-600 dark:from-emerald-950 dark:to-slate-800 dark:text-emerald-400">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FF6B2C]/10 text-[#FF6B2C]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">{title}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{desc}</p>
+                  <p className="text-xs text-slate-500 dark:text-[#8E929B]">{desc}</p>
                 </div>
               </div>
             ))}
@@ -148,14 +150,14 @@ export default function AuthPage() {
 
         {/* Auth Card */}
         <div className="glass-card p-6 sm:p-8 lg:col-span-7">
-          <div className="mb-6 flex flex-wrap gap-1.5 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800">
+          <div className="mb-6 flex flex-wrap gap-1.5 rounded-2xl border border-slate-200/70 bg-slate-100 p-1.5 dark:border-[#2A2D34] dark:bg-[#121315]">
             <button
               type="button"
               onClick={() => setMode('login')}
               className={`flex-1 rounded-xl py-2.5 text-sm font-bold transition-all active:scale-[0.98] ${
                 mode === 'login'
-                  ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                  ? 'bg-white text-[#FF6B2C] shadow-xs dark:bg-[#1C1E22] dark:text-[#FF6B2C]'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-[#8E929B] dark:hover:text-white'
               }`}
             >
               Sign In
@@ -165,8 +167,8 @@ export default function AuthPage() {
               onClick={() => setMode('register')}
               className={`flex-1 rounded-xl py-2.5 text-sm font-bold transition-all active:scale-[0.98] ${
                 mode === 'register'
-                  ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                  ? 'bg-white text-[#FF6B2C] shadow-xs dark:bg-[#1C1E22] dark:text-[#FF6B2C]'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-[#8E929B] dark:hover:text-white'
               }`}
             >
               Create Account
@@ -196,7 +198,7 @@ export default function AuthPage() {
                   <button
                     type="button"
                     onClick={() => setMode('forgot')}
-                    className="text-xs font-semibold text-emerald-600 hover:underline"
+                    className="text-xs font-semibold text-[#FF6B2C] hover:underline"
                   >
                     Forgot password?
                   </button>

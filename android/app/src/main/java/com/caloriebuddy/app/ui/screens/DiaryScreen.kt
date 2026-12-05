@@ -132,7 +132,7 @@ fun DiaryScreen(
                     )
                 }
                 IconButton(onClick = { onLogFoodItem(item, selectedCategory) }) {
-                    Icon(Icons.Default.Add, contentDescription = "Log Food", tint = AccentEmerald)
+                    Icon(Icons.Default.Add, contentDescription = "Log Food", tint = AccentOrange)
                 }
             }
         }

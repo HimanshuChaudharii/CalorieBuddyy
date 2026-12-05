@@ -253,10 +253,10 @@ export default function ScanFoodPage() {
                 }
               }}
               onClick={() => !previewUrl && !analyzing && fileInputRef.current?.click()}
-              className={`relative flex min-h-[330px] flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed transition-all duration-300 ${
+              className={`relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-[24px] border-2 border-dashed transition-all duration-300 ${
                 previewUrl
-                  ? 'border-[#1677F8]/70 bg-slate-950 shadow-inner'
-                  : 'cursor-pointer border-blue-200 bg-[#F5F8FF] p-8 text-center hover:border-[#1677F8] hover:bg-blue-50/70 dark:border-slate-700 dark:bg-slate-800/40'
+                  ? 'border-[#FF6B2C]/75 bg-[#121315] shadow-inner'
+                  : 'cursor-pointer border-slate-300 bg-[#F5F8FF] p-8 text-center hover:border-[#FF6B2C] hover:bg-orange-50/40 dark:border-[#2A2D34] dark:bg-[#121315]/90 dark:hover:border-[#FF6B2C]/60'
               }`}
             >
               {previewUrl ? (
@@ -271,6 +271,14 @@ export default function ScanFoodPage() {
                     className="h-80 w-full object-contain"
                   />
 
+                  {/* Viewfinder Orange Frame Corners (Always Visible on Preview) */}
+                  <div className="pointer-events-none absolute inset-4 z-10">
+                    <span className="absolute left-0 top-0 h-8 w-8 rounded-tl-xl border-l-[3px] border-t-[3px] border-[#FF6B2C] shadow-[0_0_14px_rgba(255,107,44,0.85)]" />
+                    <span className="absolute right-0 top-0 h-8 w-8 rounded-tr-xl border-r-[3px] border-t-[3px] border-[#FF6B2C] shadow-[0_0_14px_rgba(255,107,44,0.85)]" />
+                    <span className="absolute bottom-0 left-0 h-8 w-8 rounded-bl-xl border-b-[3px] border-l-[3px] border-[#FF6B2C] shadow-[0_0_14px_rgba(255,107,44,0.85)]" />
+                    <span className="absolute bottom-0 right-0 h-8 w-8 rounded-br-xl border-b-[3px] border-r-[3px] border-[#FF6B2C] shadow-[0_0_14px_rgba(255,107,44,0.85)]" />
+                  </div>
+
                   {/* Animated AI Scanning Overlay */}
                   <AnimatePresence>
                     {analyzing && (
@@ -278,38 +286,30 @@ export default function ScanFoodPage() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/60 backdrop-blur-[2px]"
+                        className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#121315]/70 backdrop-blur-[2px]"
                       >
-                        {/* Subtle Ambient Radial Glow */}
+                        {/* Subtle Ambient Orange Radial Glow */}
                         <motion.div
-                          animate={{ opacity: [0.35, 0.7, 0.35], scale: [0.96, 1.04, 0.96] }}
+                          animate={{ opacity: [0.35, 0.75, 0.35], scale: [0.96, 1.05, 0.96] }}
                           transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                          className="pointer-events-none absolute h-56 w-56 rounded-full bg-[#1677F8]/25 blur-3xl"
+                          className="pointer-events-none absolute h-56 w-56 rounded-full bg-[#FF6B2C]/25 blur-3xl"
                         />
 
-                        {/* Corner Scanner Brackets */}
-                        <div className="pointer-events-none absolute inset-5">
-                          <span className="absolute left-0 top-0 h-7 w-7 rounded-tl-xl border-l-2 border-t-2 border-[#1677F8] shadow-[0_0_12px_rgba(22,119,248,0.8)]" />
-                          <span className="absolute right-0 top-0 h-7 w-7 rounded-tr-xl border-r-2 border-t-2 border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.8)]" />
-                          <span className="absolute bottom-0 left-0 h-7 w-7 rounded-bl-xl border-b-2 border-l-2 border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.8)]" />
-                          <span className="absolute bottom-0 right-0 h-7 w-7 rounded-br-xl border-b-2 border-r-2 border-[#1677F8] shadow-[0_0_12px_rgba(22,119,248,0.8)]" />
-                        </div>
-
-                        {/* Sweeping Laser Beam */}
+                        {/* Sweeping Tangerine Orange Laser Beam */}
                         {!scanSuccess && (
                           <motion.div
                             animate={{ top: ['10%', '88%', '10%'] }}
                             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                            className="pointer-events-none absolute left-6 right-6 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_24px_4px_rgba(22,119,248,0.85)]"
+                            className="pointer-events-none absolute left-6 right-6 h-0.5 bg-gradient-to-r from-transparent via-[#FF6B2C] to-transparent shadow-[0_0_24px_4px_rgba(255,107,44,0.9)]"
                           />
                         )}
 
-                        {/* Center Status Pill */}
+                        {/* Glowing Orange SCANNING... Pill + Stage Card */}
                         <motion.div
                           key={scanSuccess ? 'done' : currentStage}
                           initial={{ opacity: 0, scale: 0.92 }}
                           animate={{ opacity: 1, scale: 1 }}
-                          className="relative z-10 max-w-xs rounded-2xl border border-white/15 bg-slate-900/85 px-6 py-4 text-center shadow-2xl backdrop-blur-md"
+                          className="relative z-10 max-w-xs rounded-[24px] border border-[#2A2D34] bg-[#1C1E22]/90 px-6 py-4 text-center shadow-2xl backdrop-blur-md"
                         >
                           {scanSuccess ? (
                             <>
@@ -330,13 +330,14 @@ export default function ScanFoodPage() {
                             </>
                           ) : (
                             <>
-                              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-blue-500/20 text-blue-400 ring-1 ring-blue-400/40">
-                                <ScanLine className="h-5 w-5 animate-pulse" />
+                              <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-[#FF6B2C] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-white shadow-[0_0_24px_rgba(255,107,44,0.75)]">
+                                <ScanLine className="h-3.5 w-3.5 animate-pulse" />
+                                SCANNING...
                               </div>
-                              <p className="mt-2.5 text-xs font-extrabold uppercase tracking-wider text-blue-300">
+                              <p className="mt-3 text-xs font-extrabold uppercase tracking-wider text-white">
                                 Stage {currentStage} of 7 &middot; {activeStageObj?.label}
                               </p>
-                              <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                              <p className="mt-1 text-[11px] leading-snug text-[#8E929B]">
                                 {stageMessage}
                               </p>
                             </>
@@ -350,7 +351,7 @@ export default function ScanFoodPage() {
                 <div className="space-y-3">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-100 text-[#1677F8] shadow-sm dark:from-blue-950 dark:to-indigo-950"
+                    className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FF6B2C]/15 text-[#FF6B2C] shadow-sm ring-1 ring-[#FF6B2C]/30"
                   >
                     <ImagePlus className="h-8 w-8" />
                   </motion.div>

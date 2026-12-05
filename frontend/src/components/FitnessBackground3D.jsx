@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import fitnessBg from '../assets/fitness-bg.png';
 
 export default function FitnessBackground3D() {
   const layerRef = useRef(null);
@@ -18,26 +19,36 @@ export default function FitnessBackground3D() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FAF9F6] bg-[radial-gradient(ellipse_at_12%_18%,_rgba(167,243,208,0.34),_transparent_48%),radial-gradient(ellipse_at_88%_14%,_rgba(186,230,253,0.42),_transparent_50%)] dark:bg-[#0D0E12] dark:bg-[radial-gradient(ellipse_at_top,_#191C24_0%,_#0D0E12_70%)]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FAF9F6] bg-[radial-gradient(ellipse_at_12%_18%,_rgba(255,107,44,0.10),_transparent_48%),radial-gradient(ellipse_at_88%_14%,_rgba(59,130,246,0.14),_transparent_50%)] dark:bg-[#121315] dark:bg-[radial-gradient(ellipse_at_top,_#1C1E22_0%,_#121315_70%)]"
     >
-      {/* Matte Charcoal + Electric Royal Blue Ambient Background (Dark Mode) */}
+      {/* Deep Matte Charcoal (#121315) + Tangerine Orange & Electric Blue Ambient Glow */}
       <div
         ref={layerRef}
-        className="hidden h-full w-full dark:block"
+        className="h-full w-full"
         style={{
           transform: 'translate3d(var(--px, 0px), var(--py, 0px), 0)',
           transition: 'transform 220ms ease-out',
         }}
       >
-        <div className="absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-[#3B66F5]/[0.10] blur-[130px]" />
-        <div className="absolute right-0 top-1/4 h-[480px] w-[480px] rounded-full bg-[#2563EB]/[0.08] blur-[140px]" />
-        <div className="absolute bottom-0 left-1/3 h-[360px] w-[360px] rounded-full bg-indigo-500/[0.06] blur-[120px]" />
+        <div className="hidden h-full w-full dark:block">
+          <div className="absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-[#FF6B2C]/[0.08] blur-[130px]" />
+          <div className="absolute right-0 top-1/4 h-[480px] w-[480px] rounded-full bg-[#3B82F6]/[0.07] blur-[140px]" />
+          <div className="absolute bottom-0 left-1/3 h-[360px] w-[360px] rounded-full bg-[#FF6B2C]/[0.05] blur-[120px]" />
+        </div>
+
+        {/* Subtle Athletic Silhouette Watermark (visible in both Light & Dark modes) */}
+        <img
+          src={fitnessBg}
+          alt=""
+          className="absolute inset-0 h-full w-full scale-105 object-cover object-center invert opacity-[0.12] mix-blend-multiply dark:invert-0 dark:opacity-[0.16] dark:mix-blend-screen"
+        />
+        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(circle_at_center,_transparent_20%,_#121315_85%)] dark:block" />
 
         {/* Subtle Dark Athletic Silhouette / Trajectory Backdrop */}
         <svg
           viewBox="0 0 1440 900"
           preserveAspectRatio="xMidYMid slice"
-          className="absolute inset-0 h-full w-full opacity-25"
+          className="absolute inset-0 hidden h-full w-full opacity-25 dark:block"
         >
           <defs>
             <linearGradient id="blueTrail" x1="0%" y1="0%" x2="100%" y2="0%">

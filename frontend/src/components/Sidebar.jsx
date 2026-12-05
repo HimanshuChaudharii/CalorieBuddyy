@@ -41,14 +41,14 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }) 
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-white/60 bg-white/80 shadow-[4px_0_24px_rgba(15,23,42,0.03)] backdrop-blur-xl transition-all duration-300 ease-out dark:border-r-white/[0.06] dark:bg-[#14151A]/90 dark:shadow-[8px_0_40px_rgba(0,0,0,0.65)] lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-white/60 bg-white/80 shadow-[4px_0_24px_rgba(15,23,42,0.03)] backdrop-blur-xl transition-all duration-300 ease-out dark:border-r-[#2A2D34] dark:bg-[#121315]/95 dark:shadow-[8px_0_40px_rgba(0,0,0,0.65)] lg:static lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         } ${collapsed ? 'lg:w-20' : 'lg:w-64'} w-64`}
       >
         {/* Brand Logo Header -> links directly to Landing Page (/) */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 dark:border-slate-800">
+        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 dark:border-[#2A2D34]">
           <Link to="/" title="Back to Home Page" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1677F8] to-emerald-500 text-white shadow-md shadow-blue-500/25">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF6B2C] to-[#FF8A50] text-white shadow-md shadow-[#FF6B2C]/30">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
                 <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
@@ -57,9 +57,9 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }) 
             {!collapsed && (
               <div className="min-w-0">
                 <span className="font-display block truncate text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-                  Calorie<span className="text-[#3B66F5]">Buddy</span>
+                  Calorie<span className="text-[#FF6B2C]">Buddy</span>
                 </span>
-                <p className="truncate text-[10px] font-semibold text-slate-400">
+                <p className="truncate text-[10px] font-semibold text-[#8E929B]">
                   Eat Smart. Live Healthy.
                 </p>
               </div>
@@ -94,8 +94,8 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }) 
               className={({ isActive }) =>
                 `group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-semibold transition-all duration-200 active:scale-95 ${
                   isActive
-                    ? 'bg-[#3B66F5] text-white shadow-[0_8px_20px_-4px_rgba(59,102,245,0.5)]'
-                    : 'text-slate-600 hover:translate-x-1 hover:bg-white/80 hover:text-[#3B66F5] dark:text-[#8E92A0] dark:hover:bg-white/[0.05] dark:hover:text-white'
+                    ? 'bg-[#FF6B2C] text-white shadow-[0_8px_20px_-4px_rgba(255,107,44,0.5)]'
+                    : 'text-slate-600 hover:translate-x-1 hover:bg-white/80 hover:text-[#FF6B2C] dark:text-[#8E929B] dark:hover:bg-[#1C1E22] dark:hover:text-white'
                 } ${collapsed ? 'justify-center px-2 hover:translate-x-0' : ''}`
               }
             >

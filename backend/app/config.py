@@ -48,6 +48,8 @@ settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 def get_gemini_api_key() -> str:
     """Return configured GEMINI_API_KEY, reloading .env/.env.local if added after server startup."""
+    if settings.ENVIRONMENT == "test":
+        return os.getenv("GEMINI_API_KEY", "").strip()
     if settings.GEMINI_API_KEY:
         return settings.GEMINI_API_KEY
     load_dotenv(BASE_DIR / ".env.local", override=True)

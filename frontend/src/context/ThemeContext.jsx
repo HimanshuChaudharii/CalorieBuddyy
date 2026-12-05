@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem('nutriscan_theme_v2') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('nutriscan_theme_v3') || 'dark');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -12,7 +12,7 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('nutriscan_theme_v2', theme);
+    localStorage.setItem('nutriscan_theme_v3', theme);
   }, [theme]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));

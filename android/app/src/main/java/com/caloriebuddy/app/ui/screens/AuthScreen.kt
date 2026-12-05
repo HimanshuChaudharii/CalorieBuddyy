@@ -125,8 +125,8 @@ fun AuthScreen(
                     else onRegister(name, email, password)
                 },
                 enabled = !loading && email.isNotBlank() && password.isNotBlank() && (isLogin || name.isNotBlank()),
-                colors = ButtonDefaults.buttonColors(containerColor = AccentBlue),
-                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = AccentOrange),
+                shape = RoundedCornerShape(99.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
@@ -197,7 +197,7 @@ private fun TabButton(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(
             containerColor = if (selected) BgDeep else Color.Transparent,
-            contentColor = if (selected) AccentEmerald else TextSecondary
+            contentColor = if (selected) AccentOrange else TextSecondary
         ),
         elevation = null,
         shape = RoundedCornerShape(10.dp),

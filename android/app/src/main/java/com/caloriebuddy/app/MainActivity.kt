@@ -101,7 +101,8 @@ fun CalorieBuddyApp(vm: MainViewModel = viewModel()) {
                             onRefresh = vm::refreshAll,
                             onAddWater = { vm.addWater(250) },
                             onShuffleFeatured = vm::shuffleFeaturedMeal,
-                            onLogFeatured = vm::logFeaturedMeal
+                            onLogFeatured = vm::logFeaturedMeal,
+                            onOpenCoach = { currentTab = NavTab.Coach }
                         )
                         NavTab.Diary -> DiaryScreen(
                             meals = state.dashboard.meals,

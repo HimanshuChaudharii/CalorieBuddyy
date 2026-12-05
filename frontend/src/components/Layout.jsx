@@ -87,7 +87,7 @@ export default function Layout({ title, subtitle, children }) {
 
       <div className="flex min-w-0 flex-1 flex-col pb-24 lg:pb-6">
         {/* Global Frosted Top Navigation Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-white/60 bg-white/75 px-4 py-3 backdrop-blur-xl dark:border-b-white/[0.06] dark:bg-[#14151A]/85 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-white/60 bg-white/75 px-4 py-3 backdrop-blur-xl dark:border-b-[#2A2D34] dark:bg-[#121315]/90 sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}

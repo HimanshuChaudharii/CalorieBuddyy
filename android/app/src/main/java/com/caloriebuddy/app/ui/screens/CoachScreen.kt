@@ -49,7 +49,7 @@ fun CoachScreen(
         ) {
             Column {
                 Text("NutriBot AI Coach", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
-                Text("Personalized to your CalorieBuddy goals", fontSize = 12.sp, color = AccentEmerald)
+                Text("Personalized to your CalorieBuddy goals", fontSize = 12.sp, color = AccentOrange)
             }
             IconButton(onClick = onClearChat) {
                 Icon(Icons.Default.DeleteSweep, contentDescription = "Clear Chat", tint = TextSecondary)
@@ -95,9 +95,9 @@ fun CoachScreen(
                         Box(
                             modifier = Modifier
                                 .widthIn(max = 300.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(if (isUser) AccentEmerald else BgCard)
-                                .border(1.dp, BorderSubtle, RoundedCornerShape(16.dp))
+                                .clip(RoundedCornerShape(20.dp))
+                                .background(if (isUser) AccentOrange else BgCard)
+                                .border(1.dp, BorderSubtle, RoundedCornerShape(20.dp))
                                 .padding(12.dp)
                         ) {
                             Text(
@@ -133,7 +133,7 @@ fun CoachScreen(
                 enabled = !sending && input.isNotBlank(),
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(AccentBlue)
+                    .background(AccentOrange)
             ) {
                 if (sending) {
                     CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))

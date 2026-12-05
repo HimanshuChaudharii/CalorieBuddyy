@@ -15,10 +15,10 @@ import {
   Utensils,
 } from 'lucide-react';
 import {
+  Area,
+  AreaChart,
   CartesianGrid,
   Legend,
-  Line,
-  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -50,6 +50,14 @@ function CountUp({ value, decimals = 0, duration = 650 }) {
     return () => cancelAnimationFrame(frame);
   }, [value, decimals, duration]);
   return <>{display}</>;
+}
+
+function getTimeGreeting(date = new Date()) {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) return 'Good Morning';
+  if (hour >= 12 && hour < 17) return 'Good Afternoon';
+  if (hour >= 17 && hour < 21) return 'Good Evening';
+  return 'Good Night';
 }
 
 const CATEGORY_THUMBS = {
@@ -215,7 +223,7 @@ export default function DashboardPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 lg:col-span-7">
             <div>
               <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Good Morning, {user?.name?.split(' ')[0] || 'Friend'}
+                {getTimeGreeting()}, {user?.name?.split(' ')[0] || 'Friend'}
               </h1>
               <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
                 Here&apos;s how your meals and goals are shaping up today.
@@ -234,73 +242,92 @@ export default function DashboardPage() {
           </div>
 
           <Link
-            to="/habits"
-            className="card-interactive flex items-center justify-between gap-4 overflow-hidden bg-gradient-to-r from-[#F5F8FF] via-white to-blue-50/70 p-4 lg:col-span-5 dark:from-slate-900 dark:to-slate-800"
+            to="/assistant"
+            className="card-interactive flex items-center justify-between gap-4 overflow-hidden bg-[#1C1E22] p-4 lg:col-span-5"
           >
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-500">
-                <Trophy className="h-5 w-5" />
+            <div className="flex items-center gap-3.5">
+              <div className="relative shrink-0">
+                <img
+                  src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=200&q=80"
+                  alt="Coach CalorieBuddy AI"
+                  className="h-12 w-12 rounded-2xl border border-[#2A2D34] object-cover"
+                />
+                <span className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-[#1C1E22] bg-[#FF6B2C]" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="font-display text-sm font-extrabold text-slate-900 dark:text-white">
-                  You&apos;re doing great!
+                  Coach CalorieBuddy AI
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Keep going towards your health goals. ({data?.streak_days || 0}d streak)
+                <p className="truncate text-xs text-slate-500 dark:text-[#8E929B]">
+                  {data?.streak_days || 0}d streak &middot; Ask for meal &amp; macro coaching
                 </p>
               </div>
             </div>
-            <img
-              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=180&q=75"
-              alt="Healthy bowl"
-              className="hidden h-14 w-14 shrink-0 rounded-2xl object-cover sm:block"
-            />
+            <span className="shrink-0 rounded-full bg-[#FF6B2C] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[0_6px_18px_rgba(255,107,44,0.45)]">
+              Ask AI
+            </span>
           </Link>
         </div>
 
-        {/* Hero Lime Banner + 7-Day Active-Lime Strip + Featured Meal Card (matching reference) */}
+        {/* Hero Athlete Banner + 7-Day Strip + Featured Meal Card */}
         <div className="grid gap-5 lg:grid-cols-12">
-          {/* Left 8 cols: Hero Lime Calories Card + Date Strip + 2x2 Category Grid */}
+          {/* Left 8 cols: Moody Athlete Hero Calories Card + Date Strip */}
           <div className="space-y-5 lg:col-span-8">
-            {/* Hero Dark Athletic + Electric Royal Blue Card */}
-            <TiltCard className="relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-[22px] border border-white/[0.08] bg-gradient-to-br from-[#1B1D26] via-[#181A22] to-[#121318] p-6 text-white shadow-[0_24px_54px_-12px_rgba(0,0,0,0.7)]">
-              <div className="relative z-10 space-y-2">
-                <span className="inline-block rounded-full bg-[#3B66F5] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+            <TiltCard className="relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-[24px] border border-[#2A2D34] bg-[#121315] p-6 text-white shadow-[0_24px_54px_-12px_rgba(0,0,0,0.85)]">
+              {/* Moody Athlete Portrait Backdrop with Smooth #121315 Gradient Fade */}
+              <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
+                alt="Athlete training"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35 mix-blend-luminosity"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121315] via-[#121315]/80 to-[#121315]/40"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#121315] via-[#121315]/85 to-transparent"
+              />
+
+              <div className="relative z-10 space-y-2.5">
+                <span className="inline-block rounded-full bg-[#FF6B2C] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_4px_14px_rgba(255,107,44,0.45)]">
                   Stay Strong
                 </span>
                 <div className="flex items-baseline gap-2">
                   <span className="tabular-nums font-display text-4xl font-extrabold tracking-tight text-white">
-                    <CountUp value={calConsumed} />
+                    <CountUp value={calConsumed} /> kcal
                   </span>
-                  <span className="text-sm font-bold text-[#8E92A0]">/ {calTarget} kcal</span>
+                  <span className="text-sm font-bold text-[#8E929B]">/ {calTarget} kcal</span>
                 </div>
-                <p className="text-xs font-semibold text-[#8E92A0]">
+                <p className="text-xs font-semibold text-[#8E929B]">
                   {calRem} kcal remaining &middot; {data?.streak_days || 0} day streak
                 </p>
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2.5 pt-1">
                   <Link
                     to="/nutrition-tracker"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#252732] px-4 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#2E313E] active:scale-95"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#2A2D34] bg-[#1C1E22]/90 px-4 py-1.5 text-xs font-extrabold text-white transition hover:border-[#FF6B2C]/50 hover:bg-[#25282E] active:scale-95"
                   >
                     View More
                   </Link>
                   <Link
                     to="/scan"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#3B66F5] px-4 py-1.5 text-xs font-extrabold text-white shadow-md shadow-blue-600/30 transition hover:bg-[#2F58E0] active:scale-95"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FF6B2C] px-4 py-1.5 text-xs font-extrabold text-white shadow-[0_8px_20px_rgba(255,107,44,0.45)] transition hover:bg-[#FF5812] active:scale-95"
                   >
                     Scan Food <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
-              <ProgressRing
-                value={calConsumed}
-                max={calTarget}
-                size={110}
-                strokeWidth={11}
-                color="#3B66F5"
-                trackColor="rgba(255,255,255,0.08)"
-                label={`${Math.min(100, Math.round((calConsumed / Math.max(1, calTarget)) * 100))}%`}
-              />
+              <div className="relative z-10">
+                <ProgressRing
+                  value={calConsumed}
+                  max={calTarget}
+                  size={114}
+                  strokeWidth={11}
+                  color="#FF6B2C"
+                  trackColor="rgba(255,255,255,0.10)"
+                  label={`${Math.min(100, Math.round((calConsumed / Math.max(1, calTarget)) * 100))}%`}
+                />
+              </div>
             </TiltCard>
 
             {/* 7-Day Date Strip with Electric Royal Blue Active Pill */}
@@ -317,8 +344,8 @@ export default function DashboardPage() {
                     onClick={() => setSelectedDate(iso)}
                     className={`flex min-w-[48px] flex-col items-center rounded-full px-3 py-2 text-xs font-bold transition active:scale-95 ${
                       active
-                        ? 'bg-[#3B66F5] text-white shadow-md shadow-blue-600/35'
-                        : 'text-[#8E92A0] hover:bg-white/[0.06] hover:text-white'
+                        ? 'bg-[#FF6B2C] text-white shadow-md shadow-[#FF6B2C]/35'
+                        : 'text-[#8E929B] hover:bg-white/[0.06] hover:text-white'
                     }`}
                   >
                     <span className="text-[10px] uppercase opacity-75">
@@ -369,7 +396,7 @@ export default function DashboardPage() {
                 <div className="rounded-xl bg-slate-100 py-2 text-slate-700 dark:bg-[#242630] dark:text-slate-200">
                   {featuredMeal.calories} kcal
                 </div>
-                <div className="rounded-xl bg-[#3B66F5] py-2 text-white">
+                <div className="rounded-xl bg-[#FF6B2C] py-2 text-white">
                   {featuredMeal.protein}g P
                 </div>
                 <div className="rounded-xl bg-slate-100 py-2 text-slate-700 dark:bg-[#242630] dark:text-slate-200">
@@ -405,8 +432,8 @@ export default function DashboardPage() {
                 target: calTarget,
                 unit: 'kcal',
                 rem: `${calRem} kcal remaining`,
-                color: '#f97316',
-                bg: 'bg-orange-50 text-orange-500',
+                color: '#FF6B2C',
+                bg: 'bg-[#FF6B2C]/15 text-[#FF6B2C]',
                 icon: Flame,
               },
               {
@@ -415,8 +442,8 @@ export default function DashboardPage() {
                 target: protTarget,
                 unit: 'g',
                 rem: `${protRem}g remaining`,
-                color: '#1677F8',
-                bg: 'bg-blue-50 text-[#1677F8]',
+                color: '#3B82F6',
+                bg: 'bg-[#3B82F6]/15 text-[#3B82F6]',
                 icon: Utensils,
               },
               {
@@ -425,8 +452,8 @@ export default function DashboardPage() {
                 target: carbTarget,
                 unit: 'g',
                 rem: `${carbRem}g remaining`,
-                color: '#7c3aed',
-                bg: 'bg-purple-50 text-purple-600',
+                color: '#FF6B2C',
+                bg: 'bg-[#FF6B2C]/15 text-[#FF6B2C]',
                 icon: Sparkles,
               },
               {
@@ -435,8 +462,8 @@ export default function DashboardPage() {
                 target: fatTarget,
                 unit: 'g',
                 rem: `${fatRem}g remaining`,
-                color: '#10b981',
-                bg: 'bg-emerald-50 text-emerald-600',
+                color: '#3B82F6',
+                bg: 'bg-[#3B82F6]/15 text-[#3B82F6]',
                 icon: Droplets,
               },
             ].map((kpi, idx) => {
@@ -490,17 +517,32 @@ export default function DashboardPage() {
             </div>
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={weeklyReport?.daily_series || []}>
-                  <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(v) => v.slice(5)} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                <AreaChart data={weeklyReport?.daily_series || []}>
+                  <defs>
+                    <linearGradient id="calOrangeArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#FF6B2C" stopOpacity={0.45} />
+                      <stop offset="95%" stopColor="#FF6B2C" stopOpacity={0.02} />
+                    </linearGradient>
+                    <linearGradient id="protBlueArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2A2D34" strokeOpacity={0.7} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#8E929B' }} tickFormatter={(v) => v.slice(5)} />
+                  <YAxis tick={{ fontSize: 11, fill: '#8E929B' }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#1C1E22',
+                      borderColor: '#2A2D34',
+                      borderRadius: '14px',
+                      color: '#FFFFFF',
+                    }}
+                  />
                   <Legend wrapperStyle={{ fontSize: '11px' }} />
-                  <Line type="monotone" dataKey="calories" name="Calories" stroke="#1677F8" strokeWidth={2.5} dot={{ r: 3 }} />
-                  <Line type="monotone" dataKey="protein_g" name="Protein (g)" stroke="#7c3aed" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="carbs_g" name="Carbs (g)" stroke="#f97316" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="fat_g" name="Fats (g)" stroke="#10b981" strokeWidth={2} dot={false} />
-                </LineChart>
+                  <Area type="monotone" dataKey="calories" name="Calories" stroke="#FF6B2C" strokeWidth={2.5} fill="url(#calOrangeArea)" />
+                  <Area type="monotone" dataKey="protein_g" name="Protein (g)" stroke="#3B82F6" strokeWidth={2} fill="url(#protBlueArea)" />
+                </AreaChart>
               </ResponsiveContainer>
             </div>
           </div>
@@ -522,8 +564,8 @@ export default function DashboardPage() {
                 max={waterTarget}
                 size={128}
                 strokeWidth={12}
-                color="#1677F8"
-                trackColor="rgba(22,119,248,0.12)"
+                color="#3B82F6"
+                trackColor="rgba(59,130,246,0.14)"
                 label={`${(waterMl / 1000).toFixed(1)}L`}
                 sublabel={`of ${(waterTarget / 1000).toFixed(1)}L`}
               />
@@ -673,18 +715,18 @@ export default function DashboardPage() {
           </div>
 
           {/* Track. Plan. Achieve. Gradient Card */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-[#3B66F5] via-indigo-600 to-blue-700 p-5 text-white shadow-lg lg:col-span-3">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-[#FF6B2C] via-[#FF5812] to-[#D9480F] p-5 text-white shadow-lg shadow-[#FF6B2C]/25 lg:col-span-3">
             <div>
               <h3 className="font-display text-lg font-extrabold leading-snug">
                 Track. Plan. Achieve.
               </h3>
-              <p className="mt-1 text-xs text-blue-100">
+              <p className="mt-1 text-xs text-orange-100">
                 Let NutriBot help you build healthier habits together!
               </p>
             </div>
             <Link
               to="/assistant"
-              className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#3B66F5] shadow-sm transition hover:bg-blue-50"
+              className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#FF6B2C] shadow-sm transition hover:-translate-y-0.5 hover:bg-orange-50"
             >
               Ask NutriBot <ArrowRight className="h-3.5 w-3.5" />
             </Link>

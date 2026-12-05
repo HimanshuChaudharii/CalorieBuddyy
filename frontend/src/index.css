@@ -4,18 +4,18 @@
 
 @layer base {
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #F5F8FF;
     color: #0F172A;
     -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 
   .dark body {
-    background-color: #0D0E12;
+    background-color: #121315;
     color: #FFFFFF;
   }
 }
@@ -85,26 +85,26 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Matte Charcoal Dark Glass Cards + Electric Royal Blue Accent */
+/* Deep Matte Charcoal (#121315) + Dark Slate (#1C1E22) + Tangerine Orange (#FF6B2C) */
 .glass-card {
-  @apply rounded-[20px] border border-white/60 bg-white/80 shadow-[0_8px_32px_rgba(22,119,248,0.06),0_2px_8px_rgba(15,23,42,0.03)] backdrop-blur-xl transition-all duration-300 ease-out dark:border-white/[0.06] dark:bg-[#1B1C22]/90 dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.75)];
+  @apply rounded-[24px] border border-white/60 bg-white/85 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl transition-all duration-300 ease-out dark:border-[#2A2D34] dark:bg-[#1C1E22]/95 dark:shadow-[0_20px_50px_-14px_rgba(0,0,0,0.8)];
 }
 
 .card-interactive {
-  @apply glass-card hover:-translate-y-1 hover:border-blue-200/80 hover:shadow-[0_16px_38px_rgba(22,119,248,0.13)] active:scale-[0.985] dark:hover:border-[#3B66F5]/45 dark:hover:shadow-[0_24px_54px_-12px_rgba(59,102,245,0.22)];
+  @apply glass-card hover:-translate-y-1 hover:border-[#FF6B2C]/50 hover:shadow-[0_16px_38px_rgba(255,107,44,0.16)] active:scale-[0.985] dark:hover:border-[#FF6B2C]/55 dark:hover:shadow-[0_24px_54px_-12px_rgba(255,107,44,0.22)];
 }
 
-/* Primary #1677F8 / #3B66F5 Electric Royal Blue Button */
+/* Primary Vibrant Tangerine Orange (#FF6B2C) CTA Button */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#3B66F5] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_22px_-4px_rgba(59,102,245,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2F58E0] hover:shadow-[0_12px_26px_-4px_rgba(59,102,245,0.6)] active:translate-y-0 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#3B66F5] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 dark:focus:ring-offset-[#0D0E12];
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6B2C] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_-4px_rgba(255,107,44,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF5812] hover:shadow-[0_12px_28px_-4px_rgba(255,107,44,0.65)] active:translate-y-0 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#FF6B2C] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 dark:focus:ring-offset-[#121315];
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/70 bg-white/85 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:text-[#3B66F5] active:translate-y-0 active:scale-95 dark:border-white/[0.07] dark:bg-[#22242C] dark:text-slate-100 dark:hover:border-[#3B66F5]/50 dark:hover:bg-[#2A2C36] dark:hover:text-[#60A5FA];
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/70 bg-white/85 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF6B2C]/50 hover:bg-white hover:text-[#FF6B2C] active:translate-y-0 active:scale-95 dark:border-[#2A2D34] dark:bg-[#1C1E22] dark:text-[#FFFFFF] dark:hover:border-[#FF6B2C]/55 dark:hover:bg-[#24272D] dark:hover:text-[#FF6B2C];
 }
 
 .input-field {
-  @apply w-full rounded-2xl border border-slate-200 bg-[#F5F8FF]/70 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-[#1677F8] focus:bg-white focus:ring-4 focus:ring-[#1677F8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-800;
+  @apply w-full rounded-2xl border border-slate-200 bg-[#F5F8FF]/70 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-[#8E929B] focus:border-[#FF6B2C] focus:bg-white focus:ring-4 focus:ring-[#FF6B2C]/15 dark:border-[#2A2D34] dark:bg-[#121315]/90 dark:text-white dark:placeholder:text-[#8E929B] dark:focus:bg-[#121315];
 }
 
 ::-webkit-scrollbar {
